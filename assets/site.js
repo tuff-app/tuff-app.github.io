@@ -4,7 +4,7 @@ const fullImage = document.getElementById('full-image');
 for (const button of document.querySelectorAll('[data-appearance]')) {
   button.addEventListener('click', () => {
     const appearance = button.dataset.appearance;
-    const path = `assets/tuff-11-chat-${appearance}.png`;
+    const path = `assets/tuff-12-chat-${appearance}.png`;
     image.src = path;
     fullImage.href = path;
     for (const option of document.querySelectorAll('[data-appearance]')) {
