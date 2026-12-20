@@ -3,7 +3,7 @@ const image = document.getElementById('app-image');
 for (const button of document.querySelectorAll('[data-appearance]')) {
   button.addEventListener('click', () => {
     const appearance = button.dataset.appearance;
-    const path = `assets/tuff-12-chat-${appearance}.png`;
+    const path = `assets/tuff-14-chat-${appearance}.png`;
     image.src = path;
     for (const option of document.querySelectorAll('[data-appearance]')) {
       option.setAttribute('aria-pressed', String(option === button));
