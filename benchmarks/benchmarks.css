@@ -112,7 +112,7 @@ main { min-height:40vh; }
   .bar { flex-wrap:nowrap; gap:6px; }
   .filters-toggle { flex:none; padding-inline:10px; }
   .seg { display:none; }
-  .view-mobile { display:block; flex:none; width:82px; min-width:0; padding:6px 20px 6px 10px; }
+  .view-mobile { display:block; flex:none; width:98px; min-width:0; padding:6px 20px 6px 10px; }
   .sortbox { display:inline-flex; flex:none; gap:0; }
   .sortbox select { width:82px; min-width:0; padding:6px 20px 6px 10px; }
   .sortbox .pill { min-width:34px; width:34px; padding:6px 8px; }
@@ -143,16 +143,23 @@ main { min-height:40vh; }
 @media (max-width:360px) {
   .wrap { width:calc(100% - 24px); }
   .panel { grid-template-columns:minmax(0,1fr); }
-  .view-mobile, .sortbox select { width:86px; padding-right:18px; }
+  .view-mobile { width:88px; padding-right:16px; }
+  .sortbox select { width:86px; padding-right:18px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
 
-/* Product-site typography; the measurements retain their existing layout. */
-.benchmark-intro{max-width:640px;color:var(--muted);font-size:16px;margin:18px 0 14px}
-.item,.state{border-radius:5px;box-shadow:none}
-.item{border-inline:0;border-top:0;border-bottom:1px solid var(--line);background:transparent}
-.item.held{border:1px dashed var(--line)}
-.list{gap:0}.item>.head{padding:18px 10px}.badge{border-radius:3px}
-header{padding-top:54px}h1{font-weight:600}.track{height:3px}
-.filters select,.filters input{border-radius:4px}.state{text-align:left;padding:25px 20px}
-@media(max-width:640px){header{padding-top:34px}.benchmark-intro{font-size:14px}.item>.head{padding:16px 0}}
+/* Product-site look; the measurements retain their existing layout. */
+header { padding-top:64px; }
+.benchmark-intro { max-width:640px; color:var(--muted); font-size:19px; line-height:1.45; margin:14px 0 20px; }
+.item, .state { border-radius:0; }
+.item { border-width:0 0 1px; background:transparent; }
+.item.held { border:1px dashed var(--line); }
+.list { gap:0; border-top:1px solid var(--line); }
+.item > .head { padding:18px 0; }
+.item.held > .head { padding-inline:12px; }
+.cols { padding:10px 0 8px; }
+.drill { padding-inline:0; }
+.sortbox { gap:0; }
+.sortbox .pill { border-left:0; }
+.state { text-align:left; padding:25px 0; border-width:1px 0; background:transparent; }
+@media (max-width:640px) { header { padding-top:36px; } .benchmark-intro { font-size:17px; } .item > .head { padding:16px 0; } }

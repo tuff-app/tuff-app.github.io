@@ -4,7 +4,8 @@
   const cv = document.getElementById("chip");
   if (!cv) return;
   const g = cv.getContext("2d");
-  const VIEW = { x: 60, y: 128, w: 1190, h: 486 };          // the part of the film's 1280x720 frame it uses
+  // The part of the film's 1280x720 frame it uses. Narrow screens drop the output text, which would be too small to read.
+  const WIDE = { x: 60, y: 112, w: 1190, h: 486 }, NARROW = { x: 72, y: 108, w: 806, h: 486 };
   const VIOLET = "#6f4dff", GRAY = "#86868b", FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif";
   const BEAT = 0.5, START = 0.6, HOLD = 2.6;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -60,7 +61,7 @@
   const toScreen = (x, y) => [DIE.x + x * DIE.s, DIE.y + y * DIE.s];
 
   function draw(t) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = cw * VIEW.h / VIEW.w;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, narrow = cw < 600, VIEW = narrow ? NARROW : WIDE, ch = cw * VIEW.h / VIEW.w;
     if (cv.width !== Math.round(cw * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
     const k = cv.width / VIEW.w;
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#0b0a10"; g.fillRect(0, 0, cv.width, cv.height);
@@ -81,9 +82,9 @@
     g.save(); g.filter = "blur(10px)"; g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.7 * fadeOut; g.drawImage(art, -20, -20, 640, 640); g.restore();
     g.drawImage(art, -20, -20, 640, 640);
     g.restore();
-    g.fillStyle = GRAY; g.font = `500 16px ${FONT}`; g.textAlign = "center";
+    g.fillStyle = GRAY; g.font = `500 ${narrow ? 25 : 16}px ${FONT}`; g.textAlign = "center";
     g.fillText("Model on SSD", GRID.x + 135, GRID.y - 22);
-    g.fillText("Unified memory", ...toScreen(438, -16));
+    g.fillText("Unified memory", ...toScreen(438, narrow ? -22 : -28));
     g.textAlign = "left"; g.fillText("Output", 930, 268);
     for (let e = 0; e < 256; e++) {
       const [cx, cy] = cell(e);

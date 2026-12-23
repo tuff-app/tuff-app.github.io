@@ -3,54 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TUFF — AI models on your Mac</title>
+<title>TUFF: run AI models on your Mac</title>
 <meta name="description" content="A free, open-source Mac app for local language models. Chat with Gemma, Qwen and Apple Foundation Model, or serve models through a local API.">
-<meta property="og:title" content="TUFF — AI models on your Mac">
+<meta property="og:title" content="TUFF: run AI models on your Mac">
 <meta property="og:description" content="A native Mac app with its own Swift and Metal inference engines.">
 <meta property="og:image" content="https://tuff-app.github.io/assets/tuff-14-chat-light.png">
 <meta property="og:url" content="https://tuff-app.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://tuff-app.github.io/">
-<link rel="icon" type="image/png" href="assets/tuff-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=2026-12-04">
+<link rel="icon" type="image/png" href="assets/tuff-icon-128.png">
+<link rel="stylesheet" href="assets/site.css?v=2026-12-22">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="wrap">
- <a class="brand" href="./" aria-label="TUFF home"><img src="assets/tuff-icon.png" width="32" height="32" alt="">TUFF</a>
- <div class="nav-links"><a href="#how">How it works</a><a href="benchmarks/">Benchmarks</a><a href="https://github.com/tuff-app/TUFF">GitHub <span aria-hidden="true">↗</span></a></div>
+ <a class="brand" href="./" aria-label="TUFF home"><img src="assets/tuff-icon-128.png" width="26" height="26" alt="">TUFF</a>
+ <div class="nav-links"><a href="#how">How it works</a><a href="benchmarks/">Benchmarks</a><a href="https://github.com/tuff-app/TUFF">GitHub</a></div>
 </div></nav>
-<main id="main" class="wrap">
- <header class="intro">
-  <div><h1>Run AI models<br>on your Mac.</h1><p class="lede">Chat with Gemma, Qwen and other models in a native Mac app. TUFF runs them on Apple Silicon and can stream model experts from your SSD.</p></div>
-  <div class="get-app"><a class="download-button" href="https://github.com/tuff-app/TUFF/releases/download/v14.0.1/TUFF-v14.0.1-macos-arm64.zip">Download TUFF <span aria-hidden="true">↓</span></a><a class="text-link" href="#install">Install with Homebrew</a></div>
+<main id="main">
+ <header class="intro wrap">
+  <h1>Run AI models on your Mac.</h1>
+  <p class="lede">TUFF is a free, open-source app for chatting with Gemma, Qwen and other models on Apple Silicon. Even ones much bigger than your Mac’s memory.</p>
+  <div class="get-app"><a class="download-button" href="https://github.com/tuff-app/TUFF/releases/download/v14.0.1/TUFF-v14.0.1-macos-arm64.zip">Download TUFF</a><a class="more" href="#install">Install with Homebrew</a></div>
+  <p class="fine">Apple Silicon, macOS 15 or later. <a href="https://github.com/tuff-app/TUFF/releases/tag/v14.0.1">Version 14.0.1 release notes</a></p>
  </header>
- <figure class="product">
-  <div class="window-crop"><img id="app-image" src="assets/tuff-14-chat-light.png" width="2160" height="1440" alt="TUFF 14 showing nested sub-agents and a Swift code reply from Qwen 4 35B-A3B."></div>
+ <figure class="product wrap">
+  <img id="app-image" src="assets/tuff-14-chat-light.png" width="2160" height="1440" alt="TUFF 14 showing nested sub-agents and a Swift code reply from Qwen 4 35B-A3B.">
   <figcaption><div class="appearance" role="group" aria-label="Screenshot appearance"><button type="button" data-appearance="light" aria-pressed="true">Light</button><button type="button" data-appearance="dark" aria-pressed="false">Dark</button></div></figcaption>
  </figure>
- <section class="app-details" aria-labelledby="app-heading">
-  <div><h2 id="app-heading">Inside TUFF</h2><a href="https://github.com/tuff-app/TUFF/releases/tag/v14.0.1">Version 14.0.1 release notes ↗</a></div>
-  <dl class="detail-list">
-   <div><dt>Chat</dt><dd>Saved conversations, editable messages and formatted code blocks. Text smoothing makes streamed answers easier to read.</dd></div>
-   <div><dt>Apple Foundation Model</dt><dd>Use Apple’s on-device model when Apple Intelligence is ready. Requires an eligible Mac with macOS 26 or later.</dd></div>
-   <div><dt>Search</dt><dd>Turn on web search or search folders you choose. Answers include source links. Web queries go to your selected search provider.</dd></div>
-   <div><dt>CLI and API</dt><dd>Run local models from the terminal or connect other apps through an OpenAI- or Anthropic-compatible endpoint. <a href="https://github.com/tuff-app/TUFF#readme">Read the setup guide ↗</a></dd></div>
-  </dl>
+ <section id="how" class="engine" aria-labelledby="engine-heading"><div class="wrap">
+  <h2 id="engine-heading">A 111 GB model on a 16 GB MacBook Air.</h2>
+  <div class="scale" role="img" aria-label="Drawn to scale: Qwen3.8 Flash Next is 111 GB. The MacBook Air has 16 GB of memory.">
+   <div class="scale-model"><span>Qwen3.8 Flash Next</span><span>111 GB</span></div>
+   <div class="scale-memory"><i></i><span>16 GB of memory</span></div>
+  </div>
+  <div class="engine-copy">
+   <p>Mixture-of-experts models use only some of their weights for each token. TUFF keeps the experts on your SSD and reads the few it needs into memory.</p>
+   <p>It’s a trade: Flash Next writes about 1.7 tokens a second on that Air. Smaller models are much faster. <a class="more" href="benchmarks/">See speeds on real Macs</a></p>
+  </div>
+  <canvas id="chip" class="chip" role="img" aria-label="Diagram showing model experts moving from SSD storage into unified memory and GPU cores."></canvas>
+  <p class="motion"><button type="button" id="motion-toggle" aria-pressed="false">Play animation</button></p>
+ </div></section>
+ <section class="app-details wrap" aria-labelledby="app-heading">
+  <h2 id="app-heading">What’s in the app.</h2>
+  <ul>
+   <li><h3>Chat</h3><p>Saved conversations, editable messages, formatted code and math. Attach files, or images with models that support them.</p></li>
+   <li><h3>Search</h3><p>Let a model search the web or folders you pick, and link to what it used. Both are off until you turn them on.</p></li>
+   <li><h3>Command line and API</h3><p>Run models from the terminal, or connect other apps through an OpenAI- or Anthropic-compatible endpoint. <a class="more" href="https://github.com/tuff-app/TUFF#readme">Setup guide</a></p></li>
+   <li><h3>Apple Foundation Model</h3><p>Chat with Apple’s on-device model too. Needs macOS 26 or later and a Mac with Apple Intelligence ready.</p></li>
+  </ul>
+  <p class="privacy">Nothing you type leaves your Mac unless you turn on web search or add an external provider.</p>
  </section>
- <section id="how" class="engine" aria-labelledby="engine-heading">
-  <div class="engine-copy"><h2 id="engine-heading">Bigger models,<br>limited memory.</h2><p>Mixture-of-experts models use only some of their weights for each token. TUFF keeps the rest on your SSD and reads the experts it needs into memory.</p><p>This lets large MoE models run on smaller Macs. SSD speed, memory and the model all affect generation speed; fitting a model does not mean it will run quickly.</p><a href="https://github.com/tuff-app/TUFF/discussions/59">Read the 397B model report on a 16 GB M2 ↗</a></div>
-  <div class="engine-figure"><canvas id="chip" class="chip" role="img" aria-label="Diagram showing model experts moving from SSD storage into unified memory and GPU cores."></canvas><p><button type="button" id="motion-toggle" aria-pressed="false">Play animation</button></p></div>
- </section>
- <section class="requirements" id="install" aria-labelledby="install-heading">
-  <div><h2 id="install-heading">Before you install</h2><p>TUFF runs on Apple Silicon Macs with macOS 15 or later. Model downloads are separate from the app and can take substantial disk space.</p><p>The app is not notarized. See the <a href="https://github.com/tuff-app/TUFF#installation">installation instructions</a> if macOS prevents it from opening.</p></div>
-  <div class="install-command"><h3>Homebrew</h3><div class="command"><code id="brew">brew install --cask tuff-app/tap/tuff</code><button id="copy" type="button">Copy</button></div><p id="copy-status" role="status" aria-live="polite"></p></div>
- </section>
- <aside class="benchmark-link"><h2>See results from other Macs.</h2><a href="benchmarks/">Browse benchmarks <span aria-hidden="true">↗</span></a></aside>
+ <section class="requirements" id="install" aria-labelledby="install-heading"><div class="wrap">
+  <h2 id="install-heading">Install TUFF.</h2>
+  <div class="command"><code id="brew">brew install --cask tuff-app/tap/tuff</code><button id="copy" type="button">Copy</button></div>
+  <p id="copy-status" role="status" aria-live="polite"></p>
+  <p>Or <a href="https://github.com/tuff-app/TUFF/releases/download/v14.0.1/TUFF-v14.0.1-macos-arm64.zip">download the ZIP</a> and move TUFF to Applications. It isn’t notarized, so macOS may stop it the first time. The <a href="https://github.com/tuff-app/TUFF#install">install notes</a> cover that.</p>
+  <p>Models download separately, from about 1 GB to well over 100 GB.</p>
+ </div></section>
 </main>
-<footer class="site-footer wrap"><div><a class="footer-name" href="https://github.com/tuff-app/TUFF">TUFF</a><p>Apache 2.0. Model weights have their own licenses.<br>Originally forked from <a href="https://github.com/drumih/turbo-fieldfare">turbo-fieldfare</a>.</p></div><div class="footer-links"><a href="https://github.com/tuff-app/TUFF">Source code</a><a href="https://github.com/tuff-app/TUFF/discussions">Discussions</a><a href="https://github.com/tuff-app/TUFF/issues">Report an issue</a></div></footer>
+<footer class="site-footer"><div class="wrap"><p>Apache 2.0. Model weights have their own licenses.<br>Originally forked from <a href="https://github.com/drumih/turbo-fieldfare">turbo-fieldfare</a>.</p><div class="footer-links"><a href="https://github.com/tuff-app/TUFF">Source code</a><a href="https://github.com/tuff-app/TUFF/discussions">Discussions</a><a href="https://github.com/tuff-app/TUFF/issues">Report an issue</a></div></div></footer>
 <script src="assets/site.js?v=2026-12-20"></script>
-<script src="assets/chip.js?v=2026-11-11"></script>
+<script src="assets/chip.js?v=2026-12-22"></script>
 </body>
 </html>
